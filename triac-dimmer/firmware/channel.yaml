@@ -18,6 +18,7 @@ light:
     name: "Dimmer ${n}"
     restore_mode: RESTORE_DEFAULT_OFF
     default_transition_length: 300ms
+    gamma_correct: 1.0                   # slider follows lamp power; the default 2.8 leaves the lower part of the slider almost dark
 
 binary_sensor:
   - platform: gpio

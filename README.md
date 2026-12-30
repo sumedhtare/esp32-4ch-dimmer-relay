@@ -58,6 +58,8 @@ Later updates go over Wi-Fi.
 ### 4. Add it to Home Assistant
 Home Assistant normally finds the device by itself: **Settings > Devices & services**. Enter the `api_key` from your `secrets.yaml` when asked.
 
+**Dimming (TRIAC board):** Home Assistant shows four lights, Dimmer 1 to Dimmer 4, each with its own brightness slider. You can set all four to different levels at the same time. The wall switches turn the lamps on and off; they do not change the brightness.
+
 ### 5. Print the box
 Print `box/base.stl` and `box/lid.stl`. The same box fits both boards. It snaps together without screws, and measures about 38 x 64 x 31 mm without the snap hooks. Use a heat-resistant, flame-retardant filament; PLA softens when warm. `box.py` (FreeCAD) makes the box if you want to change it.
 
@@ -87,6 +89,7 @@ Infrared LED GPIO4, Wi-Fi LED GPIO13 (steady = connected, blinking = not connect
 | Problem | Try this |
 |---|---|
 | Lamps flicker when dim | Raise `min_power` in `triac-dimmer/firmware/channel.yaml`, and check that the lamp is dimmable |
+| Lamp stays off at a low slider setting | Many LED lamps need a minimum level to start; raise `min_power` |
 | Wi-Fi LED keeps blinking | Join the "Dimmer setup" or "Relay setup" hotspot and enter your Wi-Fi details |
 | Will not flash | Swap TX and RX, then repeat the IO0 / EN step |
 | Wall switch always reads "on" | Replace a switch that has an indicator light |
