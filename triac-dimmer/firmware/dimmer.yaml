@@ -1,0 +1,57 @@
+esphome:
+  name: mini-dimmer
+  friendly_name: Mini Dimmer
+
+esp32:
+  board: pico32
+  flash_size: 4MB
+  framework: { type: esp-idf }
+
+logger:          # UART0 = the TX / RX programming pads
+api:
+  encryption: { key: !secret api_key }     # Home Assistant asks for this key when you add the device
+ota: [{ platform: esphome, password: !secret ota_password }]
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap: { ssid: "Dimmer setup", password: !secret setup_password }     # hotspot, appears if your Wi-Fi is not found
+captive_portal:
+
+# Wi-Fi status LED (D2 on the back, GPIO13): steady = connected, blinking = not connected.
+output:
+  - platform: gpio
+    id: wifi_led
+    pin: GPIO13
+interval:
+  - interval: 500ms
+    then:
+      - if:
+          condition:
+            wifi.connected:
+          then:
+            - output.turn_on: wifi_led
+          else:
+            - output.turn_on: wifi_led
+            - delay: 250ms
+            - output.turn_off: wifi_led
+
+# infrared LED: sends remote-control codes. Learn the codes with any IR receiver module, or use
+# an ESPHome climate platform for your AC brand (it uses this transmitter).
+remote_transmitter:
+  id: ir_led
+  pin: GPIO4
+  carrier_duty_percent: 33%
+  non_blocking: true
+
+# example: TV power button (NEC code). Remove the # signs and put in the address and command of your TV.
+# button:
+#   - platform: template
+#     name: TV power
+#     on_press:
+#       - remote_transmitter.transmit_nec: { transmitter_id: ir_led, address: 0x0000, command: 0x0000 }
+
+packages:
+  ch1: !include { file: channel.yaml, vars: { n: 1, gate: GPIO21, sense: GPIO32 } }
+  ch2: !include { file: channel.yaml, vars: { n: 2, gate: GPIO25, sense: GPIO33 } }
+  ch3: !include { file: channel.yaml, vars: { n: 3, gate: GPIO23, sense: GPIO27 } }
+  ch4: !include { file: channel.yaml, vars: { n: 4, gate: GPIO19, sense: GPIO14 } }

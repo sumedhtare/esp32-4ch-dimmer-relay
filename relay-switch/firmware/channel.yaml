@@ -1,0 +1,28 @@
+# One relay channel: any flip of the wall switch toggles the lamp
+output:
+  - platform: gpio
+    id: out${n}
+    pin: ${gate}        # high = relay on; the pin floats while the chip starts, so the relay stays off
+
+light:
+  - platform: binary
+    output: out${n}
+    id: light${n}
+    name: "Light ${n}"
+    restore_mode: RESTORE_DEFAULT_OFF
+
+binary_sensor:
+  - platform: gpio
+    id: switch${n}
+    name: "Wall switch ${n}"
+    pin: { number: "${sense}", mode: { input: true, pullup: true }, inverted: true }
+    # switch on = 100 short pulses a second; hold them together, then ignore blips
+    filters:
+      - delayed_off: 50ms
+      - delayed_on: 50ms
+    on_state:
+      - if:
+          condition:
+            lambda: 'return millis() > 3000;'     # do not toggle while starting up
+          then:
+            - light.toggle: light${n}

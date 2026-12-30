@@ -1,0 +1,36 @@
+# One dimmer channel: any flip of the wall switch toggles the lamp; brightness is set from Home Assistant
+output:
+  - platform: ac_dimmer
+    id: out${n}
+    gate_pin: ${gate}
+    zero_cross_pin:
+      number: GPIO34
+      mode: INPUT
+      allow_other_uses: true
+    zero_cross_interrupt_type: FALLING   # falling edge comes just AFTER the true zero
+    method: leading pulse
+    min_power: 10%                       # raise if LED lamps flicker at the bottom end
+
+light:
+  - platform: monochromatic
+    output: out${n}
+    id: light${n}
+    name: "Dimmer ${n}"
+    restore_mode: RESTORE_DEFAULT_OFF
+    default_transition_length: 300ms
+
+binary_sensor:
+  - platform: gpio
+    id: switch${n}
+    name: "Wall switch ${n}"
+    pin: { number: "${sense}", mode: { input: true, pullup: true }, inverted: true }
+    # switch on = 100 short pulses a second; hold them together, then ignore blips
+    filters:
+      - delayed_off: 50ms
+      - delayed_on: 50ms
+    on_state:
+      - if:
+          condition:
+            lambda: 'return millis() > 3000;'     # do not toggle while starting up
+          then:
+            - light.toggle: light${n}
