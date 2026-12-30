@@ -2,7 +2,7 @@
 
 Two ESP32 boards, one size (32.7 x 58.4 mm), one 3D printed box. Your normal wall switches keep working, and every channel also appears in Home Assistant through ESPHome.
 
-<!-- VIDEO: put the YouTube link here -->
+**[Watch the video on YouTube](https://youtu.be/yyzMJ9ussPQ)**
 
 ![3D printed box](box/preview.png)
 
