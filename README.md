@@ -71,6 +71,8 @@ Terminals: `L  N  1  2  3  4`
 - **1 to 4:** each lamp goes between its output and neutral. Join the lamp neutrals outside the board.
 - **S1 to S4:** live > wall switch > S hole. Use the **same live that feeds terminal L**, never another phase or circuit. Use thin wire, about 0.5 mm².
 
+**Fuse and varistor (optional):** the board runs without them, but they are strongly recommended for safety. They protect against fire if a part fails or a surge hits, and the HLK-2M05 power supply datasheet asks for both. Neither is on the board, so fit them outside it: a T3.15A slow 250 V fuse in the live wire, then a 10D561K varistor between the fused live and neutral. Take terminal L and the wall switches from the fused live.
+
 Use plain wall switches. A switch with an indicator light may read as "on".
 
 ## Pins
